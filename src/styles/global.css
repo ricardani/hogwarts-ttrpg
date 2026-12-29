@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    overflow-x: clip;
+    background-color: var(--bg-canvas);
+    background-image: var(--bg-canvas-accent);
+    background-attachment: fixed;
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Modern Editorial Wizarding Surface Primitives */
+@layer components {
+  .wiz-card {
+    background: var(--bg-surface);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-hairline);
+    border-radius: 1rem;
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+  }
+
+  .wiz-card-header {
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: linear-gradient(to right, var(--accent-gold-soft), transparent);
+  }
+
+  .wiz-card-title {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+    margin: 0;
+  }
+
+  .wiz-card-body {
+    padding: 1rem 1.15rem;
+  }
+
+  .wiz-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-secondary);
+    margin-bottom: 0.3rem;
+  }
+
+  .wiz-input,
+  .wiz-select,
+  .wiz-textarea {
+    width: 100%;
+    min-height: 40px;
+    background: var(--bg-surface-muted);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-hairline);
+    border-radius: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.92rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+
+  .wiz-input:focus,
+  .wiz-select:focus,
+  .wiz-textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px var(--accent-gold-soft);
+  }
+
+  .wiz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 40px;
+    padding: 0.45rem 0.9rem;
+    border-radius: 0.6rem;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-surface-muted);
+    color: var(--ink-primary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: transform 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .wiz-btn:hover {
+    border-color: var(--accent-gold);
+  }
+
+  .wiz-btn:active {
+    transform: scale(0.98);
+  }
+
+  .wiz-btn-primary {
+    background: var(--accent-wax);
+    border-color: var(--accent-wax);
+    color: #ffffff;
+  }
+
+  .wiz-btn-primary:hover {
+    background: var(--accent-wax-hover);
+    border-color: var(--accent-wax-hover);
+  }
+
+  .wiz-btn-gold {
+    background: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: #16120e;
+  }
+
+  .wiz-btn-sm {
+    min-height: 34px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.8rem;
+    border-radius: 0.5rem;
+  }
+
+  @media (max-width: 639px) {
+    .wiz-btn-sm {
+      min-height: 40px;
+    }
+  }
+
+  .wiz-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface-muted);
+    color: var(--ink-primary);
+  }
+}
+
+/* Radix Select (mobile-friendly dropdown) */
+@layer components {
+  .wiz-select-content {
+    background: var(--bg-surface-muted);
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+    min-width: var(--radix-select-trigger-width);
+    max-height: min(70vh, 420px);
+  }
+
+  .wiz-select-viewport {
+    max-height: inherit;
+  }
+
+  .wiz-select-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.6rem 2rem 0.6rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.3;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+  }
+
+  .wiz-select-item[data-highlighted] {
+    background: var(--accent-gold-soft);
+  }
+
+  .wiz-select-item[data-state='checked'] {
+    font-weight: 600;
+  }
+
+  .wiz-select-check {
+    position: absolute;
+    right: 0.6rem;
+    display: inline-flex;
+    color: var(--accent-wax);
+  }
+
+  .wiz-select-group-label {
+    padding: 0.5rem 0.75rem 0.25rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-secondary);
+  }
+}
+
+/* Readability on small screens: lift the smallest text sizes */
+@media (max-width: 639px) {
+  .text-xs {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .text-\[11px\] {
+    font-size: 0.8rem;
+  }
+
+  .wiz-label {
+    font-size: 0.78rem;
+  }
+}

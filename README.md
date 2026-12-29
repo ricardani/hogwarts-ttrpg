@@ -18,8 +18,17 @@
 ### Getting Started
 ```bash
 npm install
-npm run dev
+npm start
 ```
+
+### Deployment (GitHub Pages)
+The app is deployed automatically to GitHub Pages by `.github/workflows/deploy.yml` on every push to `master` (or manually via **Actions → Run workflow**). The workflow runs the tests, builds the app and publishes `dist/`.
+
+1. In the repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+2. Push to `master`.
+3. The site is available at `https://ricardani.github.io/hogwarts-ttrpg/`.
+
+The Vite `base` is set to `/hogwarts-ttrpg/` in `vite.config.ts`; change it if the repository is renamed. Routing uses `HashRouter`, so no extra server configuration is needed.
 
 ### Documentation
 - English PDF Reference: `docs/en/`
@@ -41,5 +50,14 @@ npm run dev
 ### Como Executar
 ```bash
 npm install
-npm run dev
+npm start
 ```
+
+### Publicação (GitHub Pages)
+A aplicação é publicada automaticamente no GitHub Pages através de `.github/workflows/deploy.yml` a cada *push* para `master` (ou manualmente em **Actions → Run workflow**). O fluxo executa os testes, compila a aplicação e publica `dist/`.
+
+1. No repositório, aceda a **Settings → Pages** e defina **Source** como **GitHub Actions**.
+2. Faça *push* para `master`.
+3. O site fica disponível em `https://ricardani.github.io/hogwarts-ttrpg/`.
+
+O `base` do Vite está definido como `/hogwarts-ttrpg/` em `vite.config.ts`; altere-o se o repositório for renomeado. O encaminhamento usa `HashRouter`, pelo que não é necessária configuração adicional no servidor.
